@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tablero de Marcadores Favoritos</title>
+    <title>Mis Marcadores Favoritos</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -15,7 +15,7 @@
                         brand: {
                             50: '#f0f9ff',
                             100: '#e0f2fe',
-                            500: '#0284c7',
+                            500: '#0ea5e9',
                             600: '#0284c7',
                             700: '#0369a1',
                         }
@@ -33,131 +33,133 @@
             font-family: 'Inter', sans-serif;
         }
         .card-hover {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.2s ease-in-out;
         }
         .card-hover:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
         }
-        /* Custom scrollbar */
+        /* Custom scrollbar for categories list */
         ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
             background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 9999px;
         }
-        .dark ::-webkit-scrollbar-thumb {
-            background: #334155;
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.5);
         }
     </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <!-- Logo & Title -->
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/20">
-                    <i class="fa-solid font-bold fa-bookmark text-lg"></i>
+            
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-sky-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20">
+                    <i class="fa-solid fa-bookmark text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg font-bold leading-none tracking-tight">BookmarksHub</h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Gestor de URLs Favoritas</p>
+                    <h1 class="font-bold text-base leading-tight tracking-tight">Marcadores</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Dashboard Personal</p>
                 </div>
             </div>
 
-            <!-- Search Bar -->
-            <div class="flex-1 max-w-md hidden sm:block">
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <!-- Search Bar (Desktop) -->
+            <div class="hidden sm:flex flex-1 max-w-md mx-4">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                     <input type="text" id="searchInput" placeholder="Buscar por título, URL o etiqueta..." 
-                        class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 dark:bg-slate-800/80 border border-transparent dark:border-slate-700/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white dark:focus:bg-slate-800 transition-all">
+                        class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 dark:bg-slate-800 border border-transparent dark:border-slate-700/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-all">
                 </div>
             </div>
 
             <!-- Top Actions -->
             <div class="flex items-center space-x-2">
+                <!-- Manage Categories Button -->
+                <button id="openCategoryModalBtn" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition-colors" title="Gestionar Categorías">
+                    <i class="fa-solid fa-tags text-sky-500"></i>
+                    <span class="hidden md:inline">Categorías</span>
+                </button>
+
                 <!-- Add New Bookmark Button -->
                 <button id="openAddModalBtn" class="bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-sm transition-colors">
                     <i class="fa-solid fa-plus"></i>
                     <span class="hidden md:inline">Añadir URL</span>
                 </button>
 
-                <!-- Data Backup / Restore Dropdown -->
-                <div class="relative group">
-                    <button class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-sm transition-colors" title="Opciones de copia de seguridad">
-                        <i class="fa-solid fa-ellipsis-vertical px-1"></i>
-                    </button>
-                    <div class="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-100 dark:border-slate-700/60 py-1 hidden group-hover:block z-50">
-                        <button id="exportJsonBtn" class="w-full px-4 py-2 text-left text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/50 flex items-center gap-2">
-                            <i class="fa-solid fa-download text-sky-500"></i> Exportar JSON
-                        </button>
-                        <button id="importJsonTrigger" class="w-full px-4 py-2 text-left text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/50 flex items-center gap-2">
-                            <i class="fa-solid fa-upload text-emerald-500"></i> Importar JSON
-                        </button>
-                        <input type="file" id="importJsonInput" accept=".json" class="hidden">
-                        <hr class="my-1 border-slate-100 dark:border-slate-700/60">
-                        <button id="resetDefaultBtn" class="w-full px-4 py-2 text-left text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2">
-                            <i class="fa-solid fa-rotate-left"></i> Restablecer por defecto
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Dark / Light Theme Toggle -->
-                <button id="themeToggleBtn" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" title="Cambiar tema">
-                    <i class="fa-solid fa-moon dark:hidden"></i>
-                    <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                <!-- Theme Switcher -->
+                <button id="themeToggleBtn" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" title="Cambiar tema">
+                    <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+                    <i class="fa-solid fa-moon inline dark:hidden text-slate-600"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Search Bar -->
-        <div class="px-4 pb-3 sm:hidden">
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                <input type="text" id="mobileSearchInput" placeholder="Buscar enlaces o etiquetas..." 
-                    class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 dark:bg-slate-800 border border-transparent dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <div class="sm:hidden px-4 pb-3">
+            <div class="relative w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="mobileSearchInput" placeholder="Buscar enlaces..." 
+                    class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 dark:bg-slate-800 border border-transparent dark:border-slate-700/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/50 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-all">
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        
-        <!-- Category Filter Pills & Stats -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <!-- Filter Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-none" id="categoryContainer">
-                <!-- Dynamic categories loaded via JS -->
+    <!-- Main Body Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+        <!-- Toolbar & Category Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/60 dark:border-slate-800 pb-4">
+            
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 no-scrollbar" id="categoryContainer">
+                <!-- Dynamic Category Buttons populated via JS -->
             </div>
 
-            <!-- Total count badge -->
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">
-                Mostrando <span id="bookmarkCount" class="font-bold text-slate-800 dark:text-slate-200">0</span> marcadores
+            <!-- Secondary Actions (Export / Import / Reset) -->
+            <div class="flex items-center gap-2 self-end md:self-auto text-xs shrink-0">
+                <span class="text-slate-400 dark:text-slate-500 font-medium mr-1">
+                    Total: <strong id="bookmarkCount" class="text-slate-700 dark:text-slate-200">0</strong>
+                </span>
+                
+                <button id="exportJsonBtn" class="p-2 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" title="Exportar copia de seguridad (JSON)">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+                <button id="importJsonTrigger" class="p-2 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" title="Importar copia de seguridad (JSON)">
+                    <i class="fa-solid fa-upload"></i>
+                </button>
+                <input type="file" id="importJsonInput" accept=".json" class="hidden">
+                <button id="resetDefaultBtn" class="p-2 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" title="Restablecer marcadores por defecto">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
             </div>
         </div>
 
         <!-- Bookmarks Grid -->
         <div id="bookmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            <!-- Cards will be rendered dynamically -->
+            <!-- Bookmark Cards loaded via JS -->
         </div>
 
-        <!-- Empty State (Hidden by default) -->
-        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-center">
-            <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 text-slate-400 rounded-full flex items-center justify-center mb-4 text-2xl">
-                <i class="fa-solid fa-bookmark-slash"></i>
+        <!-- Empty State View -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-center space-y-3">
+            <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 text-2xl mb-1">
+                <i class="fa-solid fa-folder-open"></i>
             </div>
-            <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200">No se encontraron marcadores</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-xs mt-1">Prueba cambiando el término de búsqueda o agrega un nuevo enlace favorito.</p>
-            <button id="emptyAddBtn" class="mt-4 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-medium transition-colors">
-                <i class="fa-solid fa-plus mr-1.5"></i> Agregar Marcador
+            <h3 class="text-base font-bold text-slate-700 dark:text-slate-300">No se encontraron marcadores</h3>
+            <p class="text-xs text-slate-400 max-w-xs">Intenta cambiar el término de búsqueda o añade una nueva URL a tu colección.</p>
+            <button id="emptyAddBtn" class="mt-2 bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-plus"></i> Añadir primer enlace
             </button>
         </div>
+
     </main>
 
     <!-- Modal Form (Add / Edit Bookmark) -->
@@ -174,64 +176,92 @@
                 </button>
             </div>
 
-            <!-- Modal Body / Form -->
+            <!-- Modal Form Body -->
             <form id="bookmarkForm" class="p-6 space-y-4">
                 <input type="hidden" id="bookmarkId">
 
                 <!-- Title Input -->
                 <div>
-                    <label for="inputTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Título</label>
-                    <input type="text" id="inputTitle" required placeholder="p. ej. GitHub, Figma, Documentación..." 
-                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all">
+                    <label for="inputTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Título / Nombre</label>
+                    <input type="text" id="inputTitle" required placeholder="ej. GitHub" 
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all text-slate-800 dark:text-slate-100">
                 </div>
 
                 <!-- URL Input -->
                 <div>
-                    <label for="inputUrl" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Dirección URL</label>
-                    <input type="url" id="inputUrl" required placeholder="https://ejemplo.com" 
-                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all">
+                    <label for="inputUrl" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Dirección Web (URL)</label>
+                    <input type="url" id="inputUrl" required placeholder="https://github.com" 
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all text-slate-800 dark:text-slate-100">
                 </div>
 
                 <!-- Category Input -->
                 <div>
-                    <label for="inputCategory" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Categoría / Etiqueta</label>
-                    <div class="relative">
-                        <input type="text" id="inputCategory" list="categorySuggestions" required placeholder="p. ej. Trabajo, Herramientas, Dev..." 
-                            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all">
-                        <datalist id="categorySuggestions">
-                            <option value="Trabajo"></option>
-                            <option value="Herramientas"></option>
-                            <option value="Dev"></option>
-                            <option value="Personal"></option>
-                            <option value="Noticias"></option>
-                        </datalist>
-                    </div>
+                    <label for="inputCategory" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Categoría</label>
+                    <select id="inputCategory" required class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all text-slate-800 dark:text-slate-100">
+                        <!-- Dynamic Options Loaded via JS -->
+                    </select>
                 </div>
 
                 <!-- Description / Notes (Optional) -->
                 <div>
-                    <label for="inputDescription" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Descripción corta (opcional)</label>
-                    <textarea id="inputDescription" rows="2" placeholder="Notas breves o descripción..." 
-                        class="w-full px-3.5 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all resize-none"></textarea>
+                    <label for="inputDescription" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Descripción (Opcional)</label>
+                    <textarea id="inputDescription" rows="2" placeholder="Breve nota descriptiva..." 
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all text-slate-800 dark:text-slate-100 resize-none"></textarea>
                 </div>
 
                 <!-- Modal Actions -->
-                <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-700/60">
-                    <button type="button" id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 rounded-xl transition-colors">
+                <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-700/60">
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors">
                         Cancelar
                     </button>
-                    <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl shadow-sm transition-colors">
-                        Guardar Marcador
+                    <button type="submit" class="px-5 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl shadow-sm transition-colors">
+                        Guardar Enlace
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
+    <!-- Modal Form (Manage Categories) -->
+    <div id="categoryModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/60 backdrop-blur-sm px-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 dark:border-slate-700 transform transition-all">
+            
+            <!-- Category Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-tags text-sky-500"></i> Gestionar Categorías
+                </h3>
+                <button id="closeCategoryModalBtn" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Category Modal Body -->
+            <div class="p-6 space-y-5">
+                <!-- Add New Category Input -->
+                <form id="addCategoryForm" class="flex gap-2">
+                    <input type="text" id="newCategoryInput" placeholder="Nueva categoría..." required
+                        class="flex-1 px-3.5 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all text-slate-800 dark:text-slate-100">
+                    <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl shadow-sm transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-plus mr-1"></i> Crear
+                    </button>
+                </form>
+
+                <!-- Existing Categories List -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Categorías Existentes</h4>
+                    <div id="categoryList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Loaded dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Box -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
-        <span id="toastMessage">Operación realizada con éxito</span>
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-800 text-white dark:bg-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-medium border border-slate-700 dark:border-slate-200">
+        <i class="fa-solid fa-circle-check text-sky-400 dark:text-sky-600 text-base"></i>
+        <span id="toastMessage">Operación realizada</span>
     </div>
 
     <!-- JavaScript Logic -->
@@ -288,8 +318,11 @@
             }
         ];
 
+        const DEFAULT_CATEGORIES = ['General', 'Trabajo', 'Herramientas', 'Dev', 'Personal', 'Noticias'];
+
         // State Management
         let bookmarks = [];
+        let categoriesList = [];
         let activeCategory = 'All';
         let searchQuery = '';
 
@@ -311,6 +344,14 @@
         const inputCategory = document.getElementById('inputCategory');
         const inputDescription = document.getElementById('inputDescription');
 
+        // Category Modal Elements
+        const categoryModal = document.getElementById('categoryModal');
+        const openCategoryModalBtn = document.getElementById('openCategoryModalBtn');
+        const closeCategoryModalBtn = document.getElementById('closeCategoryModalBtn');
+        const addCategoryForm = document.getElementById('addCategoryForm');
+        const newCategoryInput = document.getElementById('newCategoryInput');
+        const categoryList = document.getElementById('categoryList');
+
         // Buttons
         const openAddModalBtn = document.getElementById('openAddModalBtn');
         const emptyAddBtn = document.getElementById('emptyAddBtn');
@@ -328,18 +369,18 @@
 
         // Initialize App
         function initApp() {
-            loadBookmarks();
+            loadData();
             setupEventListeners();
             initTheme();
             render();
         }
 
-        // Load Bookmarks from LocalStorage
-        function loadBookmarks() {
-            const saved = localStorage.getItem('bookmarks_data');
-            if (saved) {
+        // Load Data from LocalStorage
+        function loadData() {
+            const savedBookmarks = localStorage.getItem('bookmarks_data');
+            if (savedBookmarks) {
                 try {
-                    bookmarks = JSON.parse(saved);
+                    bookmarks = JSON.parse(savedBookmarks);
                 } catch (e) {
                     console.error("Error al cargar marcadores:", e);
                     bookmarks = [...DEFAULT_BOOKMARKS];
@@ -348,50 +389,185 @@
                 bookmarks = [...DEFAULT_BOOKMARKS];
                 saveBookmarks();
             }
+
+            const savedCategories = localStorage.getItem('bookmarks_categories');
+            if (savedCategories) {
+                try {
+                    categoriesList = JSON.parse(savedCategories);
+                } catch (e) {
+                    categoriesList = [...DEFAULT_CATEGORIES];
+                }
+            } else {
+                categoriesList = [...DEFAULT_CATEGORIES];
+                saveCategories();
+            }
         }
 
-        // Save Bookmarks to LocalStorage
+        // Save Bookmarks
         function saveBookmarks() {
             localStorage.setItem('bookmarks_data', JSON.stringify(bookmarks));
         }
 
-        // Setup Event Listeners
+        // Save Categories
+        function saveCategories() {
+            localStorage.setItem('bookmarks_categories', JSON.stringify(categoriesList));
+        }
+
+        // Setup Event Listeners safely
         function setupEventListeners() {
+            const safeAddListener = (element, event, handler) => {
+                if (element) {
+                    element.addEventListener(event, handler);
+                }
+            };
+
             // Search Input Listeners
             const handleSearch = (e) => {
                 searchQuery = e.target.value.toLowerCase().trim();
-                // Sync both search inputs
-                if (e.target === searchInput) mobileSearchInput.value = e.target.value;
-                else searchInput.value = e.target.value;
+                if (e.target === searchInput && mobileSearchInput) mobileSearchInput.value = e.target.value;
+                else if (searchInput) searchInput.value = e.target.value;
                 render();
             };
 
-            searchInput.addEventListener('input', handleSearch);
-            mobileSearchInput.addEventListener('input', handleSearch);
+            safeAddListener(searchInput, 'input', handleSearch);
+            safeAddListener(mobileSearchInput, 'input', handleSearch);
 
-            // Modal Controls
-            openAddModalBtn.addEventListener('click', () => openModal());
-            emptyAddBtn.addEventListener('click', () => openModal());
-            closeModalBtn.addEventListener('click', closeModal);
-            cancelModalBtn.addEventListener('click', closeModal);
-
-            // Click outside modal to close
-            bookmarkModal.addEventListener('click', (e) => {
+            // Bookmark Modal Controls
+            safeAddListener(openAddModalBtn, 'click', () => openModal());
+            safeAddListener(emptyAddBtn, 'click', () => openModal());
+            safeAddListener(closeModalBtn, 'click', closeModal);
+            safeAddListener(cancelModalBtn, 'click', closeModal);
+            safeAddListener(bookmarkModal, 'click', (e) => {
                 if (e.target === bookmarkModal) closeModal();
             });
 
+            // Category Modal Controls
+            safeAddListener(openCategoryModalBtn, 'click', openCategoryModal);
+            safeAddListener(closeCategoryModalBtn, 'click', closeCategoryModal);
+            safeAddListener(categoryModal, 'click', (e) => {
+                if (e.target === categoryModal) closeCategoryModal();
+            });
+            safeAddListener(addCategoryForm, 'submit', handleAddCategory);
+
             // Form Submit (Add or Edit)
-            bookmarkForm.addEventListener('submit', handleFormSubmit);
+            safeAddListener(bookmarkForm, 'submit', handleFormSubmit);
 
             // Theme Toggle
-            themeToggleBtn.addEventListener('click', toggleTheme);
+            safeAddListener(themeToggleBtn, 'click', toggleTheme);
 
             // Backup / Restore
-            exportJsonBtn.addEventListener('click', exportBookmarksJSON);
-            importJsonTrigger.addEventListener('click', () => importJsonInput.click());
-            importJsonInput.addEventListener('change', importBookmarksJSON);
-            resetDefaultBtn.addEventListener('click', resetToDefault);
+            safeAddListener(exportJsonBtn, 'click', exportBookmarksJSON);
+            safeAddListener(importJsonTrigger, 'click', () => {
+                if (importJsonInput) importJsonInput.click();
+            });
+            safeAddListener(importJsonInput, 'change', importBookmarksJSON);
+            safeAddListener(resetDefaultBtn, 'click', resetToDefault);
         }
+
+        // Category Modal Logic
+        function openCategoryModal() {
+            renderCategoryManagerList();
+            if (categoryModal) {
+                categoryModal.classList.remove('hidden');
+                if (newCategoryInput) newCategoryInput.focus();
+            }
+        }
+
+        function closeCategoryModal() {
+            if (categoryModal) {
+                categoryModal.classList.add('hidden');
+                if (newCategoryInput) newCategoryInput.value = '';
+            }
+        }
+
+        function handleAddCategory(e) {
+            e.preventDefault();
+            const val = newCategoryInput ? newCategoryInput.value.trim() : '';
+            if (!val) return;
+
+            if (categoriesList.some(c => c.toLowerCase() === val.toLowerCase())) {
+                showToast('Esa categoría ya existe');
+                return;
+            }
+
+            categoriesList.push(val);
+            saveCategories();
+            if (newCategoryInput) newCategoryInput.value = '';
+            renderCategoryManagerList();
+            render();
+            showToast('Categoría creada');
+        }
+
+        function renderCategoryManagerList() {
+            if (!categoryList) return;
+            categoryList.innerHTML = categoriesList.map(cat => `
+                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-900/80 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/50">
+                    <span class="text-sm font-medium text-slate-700 dark:text-slate-200">${cat}</span>
+                    <div class="flex items-center gap-1">
+                        <button onclick="editCategoryName('${cat}')" class="p-1.5 text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" title="Renombrar">
+                            <i class="fa-solid fa-pen text-xs"></i>
+                        </button>
+                        ${cat !== 'General' ? `
+                        <button onclick="deleteCategory('${cat}')" class="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" title="Eliminar">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.editCategoryName = function(oldCat) {
+            const newName = prompt(`Renombrar categoría "${oldCat}":`, oldCat);
+            if (!newName || newName.trim() === '' || newName.trim() === oldCat) return;
+
+            const trimmedNew = newName.trim();
+            if (categoriesList.some(c => c.toLowerCase() === trimmedNew.toLowerCase())) {
+                alert('Ya existe una categoría con ese nombre.');
+                return;
+            }
+
+            const index = categoriesList.indexOf(oldCat);
+            if (index !== -1) categoriesList[index] = trimmedNew;
+
+            bookmarks.forEach(b => {
+                if (b.category === oldCat) b.category = trimmedNew;
+            });
+
+            if (activeCategory === oldCat) activeCategory = trimmedNew;
+
+            saveCategories();
+            saveBookmarks();
+            renderCategoryManagerList();
+            render();
+            showToast('Categoría renombrada');
+        };
+
+        window.deleteCategory = function(catToDelete) {
+            if (catToDelete === 'General') return;
+
+            const count = bookmarks.filter(b => b.category === catToDelete).length;
+            let confirmMsg = `¿Eliminar la categoría "${catToDelete}"?`;
+            if (count > 0) {
+                confirmMsg += `\nHay ${count} marcador(es) asignados a esta categoría. Serán reasignados a "General".`;
+            }
+
+            if (confirm(confirmMsg)) {
+                categoriesList = categoriesList.filter(c => c !== catToDelete);
+                
+                bookmarks.forEach(b => {
+                    if (b.category === catToDelete) b.category = 'General';
+                });
+
+                if (activeCategory === catToDelete) activeCategory = 'All';
+
+                saveCategories();
+                saveBookmarks();
+                renderCategoryManagerList();
+                render();
+                showToast('Categoría eliminada');
+            }
+        };
 
         // Theme Initialization & Switch
         function initTheme() {
@@ -414,24 +590,35 @@
 
         // Modal Handlers
         function openModal(bookmarkToEdit = null) {
+            if (!bookmarkModal) return;
             bookmarkForm.reset();
+            
+            if (inputCategory) {
+                inputCategory.innerHTML = categoriesList.map(c => 
+                    `<option value="${c}">${c}</option>`
+                ).join('');
+            }
+
             if (bookmarkToEdit) {
-                modalTitle.innerHTML = `<i class="fa-solid fa-pen-to-square text-sky-500"></i> Editar Marcador`;
-                bookmarkIdInput.value = bookmarkToEdit.id;
-                inputTitle.value = bookmarkToEdit.title;
-                inputUrl.value = bookmarkToEdit.url;
-                inputCategory.value = bookmarkToEdit.category;
-                inputDescription.value = bookmarkToEdit.description || '';
+                if (modalTitle) modalTitle.innerHTML = `<i class="fa-solid fa-pen-to-square text-sky-500"></i> Editar Marcador`;
+                if (bookmarkIdInput) bookmarkIdInput.value = bookmarkToEdit.id;
+                if (inputTitle) inputTitle.value = bookmarkToEdit.title;
+                if (inputUrl) inputUrl.value = bookmarkToEdit.url;
+                if (inputCategory) inputCategory.value = categoriesList.includes(bookmarkToEdit.category) ? bookmarkToEdit.category : 'General';
+                if (inputDescription) inputDescription.value = bookmarkToEdit.description || '';
             } else {
-                modalTitle.innerHTML = `<i class="fa-solid fa-plus text-sky-500"></i> Nuevo Marcador`;
-                bookmarkIdInput.value = '';
+                if (modalTitle) modalTitle.innerHTML = `<i class="fa-solid fa-plus text-sky-500"></i> Nuevo Marcador`;
+                if (bookmarkIdInput) bookmarkIdInput.value = '';
+                if (activeCategory !== 'All' && categoriesList.includes(activeCategory) && inputCategory) {
+                    inputCategory.value = activeCategory;
+                }
             }
             bookmarkModal.classList.remove('hidden');
-            inputTitle.focus();
+            if (inputTitle) inputTitle.focus();
         }
 
         function closeModal() {
-            bookmarkModal.classList.add('hidden');
+            if (bookmarkModal) bookmarkModal.classList.add('hidden');
         }
 
         // Form Submission Handler
@@ -448,18 +635,16 @@
                 id: id || Date.now().toString(),
                 title: inputTitle.value.trim(),
                 url: url,
-                category: inputCategory.value.trim() || 'General',
+                category: inputCategory.value || 'General',
                 description: inputDescription.value.trim(),
                 createdAt: id ? (bookmarks.find(b => b.id === id)?.createdAt || new Date().toISOString()) : new Date().toISOString()
             };
 
             if (id) {
-                // Update existing
                 const index = bookmarks.findIndex(b => b.id === id);
                 if (index !== -1) bookmarks[index] = newBookmark;
                 showToast('Marcador actualizado correctamente');
             } else {
-                // Create new
                 bookmarks.unshift(newBookmark);
                 showToast('Marcador agregado con éxito');
             }
@@ -474,7 +659,6 @@
             const bookmark = bookmarks.find(b => b.id === id);
             if (!bookmark) return;
 
-            // Custom non-blocking confirm dialog via browser window.confirm
             if (confirm(`¿Estás seguro de que deseas eliminar "${bookmark.title}"?`)) {
                 bookmarks = bookmarks.filter(b => b.id !== id);
                 saveBookmarks();
@@ -483,7 +667,7 @@
             }
         }
 
-        // Helper: Extract domain for Favicon API
+        // Helper: Extract domain
         function getDomain(urlStr) {
             try {
                 const url = new URL(urlStr);
@@ -503,19 +687,13 @@
             }
         }
 
-        // Get Google Favicon URL with fallback
+        // Get Google Favicon URL
         function getFaviconUrl(urlStr) {
             const domain = getDomain(urlStr);
             return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
         }
 
-        // Categories extraction
-        function getCategories() {
-            const categories = new Set(bookmarks.map(b => b.category));
-            return ['All', ...Array.from(categories)];
-        }
-
-        // Filter bookmarks by Category and Search
+        // Filter bookmarks
         function getFilteredBookmarks() {
             return bookmarks.filter(b => {
                 const matchesCategory = activeCategory === 'All' || b.category.toLowerCase() === activeCategory.toLowerCase();
@@ -531,10 +709,12 @@
 
         // Render Category Pills
         function renderCategories() {
-            const categories = getCategories();
+            if (!categoryContainer) return;
             categoryContainer.innerHTML = '';
 
-            categories.forEach(cat => {
+            const allPill = ['All', ...categoriesList];
+
+            allPill.forEach(cat => {
                 const isSelected = cat.toLowerCase() === activeCategory.toLowerCase();
                 const btn = document.createElement('button');
                 btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -556,77 +736,82 @@
             renderCategories();
             const filtered = getFilteredBookmarks();
 
-            bookmarkCount.textContent = filtered.length;
+            if (bookmarkCount) bookmarkCount.textContent = filtered.length;
 
             if (filtered.length === 0) {
-                bookmarksGrid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                emptyState.classList.add('flex');
+                if (bookmarksGrid) bookmarksGrid.innerHTML = '';
+                if (emptyState) {
+                    emptyState.classList.remove('hidden');
+                    emptyState.classList.add('flex');
+                }
             } else {
-                emptyState.classList.add('hidden');
-                emptyState.classList.remove('flex');
+                if (emptyState) {
+                    emptyState.classList.add('hidden');
+                    emptyState.classList.remove('flex');
+                }
 
-                bookmarksGrid.innerHTML = filtered.map(b => {
-                    const faviconUrl = getFaviconUrl(b.url);
-                    const displayDomain = formatDisplayUrl(b.url);
+                if (bookmarksGrid) {
+                    bookmarksGrid.innerHTML = filtered.map(b => {
+                        const faviconUrl = getFaviconUrl(b.url);
+                        const displayDomain = formatDisplayUrl(b.url);
 
-                    return `
-                        <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/70 dark:border-slate-700/60 p-4 flex flex-col justify-between shadow-sm hover:shadow-md relative group">
-                            <div>
-                                <!-- Top Info: Favicon + Category -->
-                                <div class="flex items-center justify-between gap-2 mb-3">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center overflow-hidden shrink-0 border border-slate-200/40 dark:border-slate-600/30">
-                                            <img src="${faviconUrl}" alt="${b.title}" class="w-5 h-5 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/32x32/0284c7/ffffff?text=${b.title.charAt(0).toUpperCase()}';">
+                        return `
+                            <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/70 dark:border-slate-700/60 p-4 flex flex-col justify-between shadow-sm hover:shadow-md relative group">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center overflow-hidden shrink-0 border border-slate-200/40 dark:border-slate-600/30">
+                                                <img src="${faviconUrl}" alt="${b.title}" class="w-5 h-5 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/32x32/0284c7/ffffff?text=${b.title.charAt(0).toUpperCase()}';">
+                                            </div>
+                                            <div class="truncate">
+                                                <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100 truncate tracking-tight" title="${b.title}">${b.title}</h4>
+                                                <span class="text-[11px] font-medium text-slate-400 dark:text-slate-400 block truncate">${displayDomain}</span>
+                                            </div>
                                         </div>
-                                        <div class="truncate">
-                                            <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100 truncate tracking-tight" title="${b.title}">${b.title}</h4>
-                                            <span class="text-[11px] font-medium text-slate-400 dark:text-slate-400 block truncate">${displayDomain}</span>
-                                        </div>
+
+                                        <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border border-sky-100 dark:border-sky-900/40 shrink-0">
+                                            ${b.category}
+                                        </span>
                                     </div>
 
-                                    <!-- Category Pill -->
-                                    <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border border-sky-100 dark:border-sky-900/40 shrink-0">
-                                        ${b.category}
-                                    </span>
+                                    ${b.description ? `<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3 leading-relaxed">${b.description}</p>` : ''}
                                 </div>
 
-                                <!-- Optional Description -->
-                                ${b.description ? `<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3 leading-relaxed">${b.description}</p>` : ''}
-                            </div>
+                                <div class="pt-3 mt-2 border-t border-slate-100 dark:border-slate-700/50 flex items-center justify-between">
+                                    <a href="${b.url}" target="_blank" rel="noopener noreferrer" 
+                                       class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors">
+                                        <span>Visitar</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
 
-                            <!-- Footer Actions -->
-                            <div class="pt-3 mt-2 border-t border-slate-100 dark:border-slate-700/50 flex items-center justify-between">
-                                <a href="${b.url}" target="_blank" rel="noopener noreferrer" 
-                                   class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors">
-                                    <span>Visitar</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                </a>
-
-                                <div class="flex items-center gap-1 opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <button onclick="openEditModal('${b.id}')" class="p-1.5 text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors" title="Editar">
-                                        <i class="fa-solid fa-pen-to-square text-xs"></i>
-                                    </button>
-                                    <button onclick="deleteBookmark('${b.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors" title="Eliminar">
-                                        <i class="fa-solid fa-trash text-xs"></i>
-                                    </button>
+                                    <div class="flex items-center gap-1 opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <button onclick="openEditModal('${b.id}')" class="p-1.5 text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors" title="Editar">
+                                            <i class="fa-solid fa-pen-to-square text-xs"></i>
+                                        </button>
+                                        <button onclick="deleteBookmark('${b.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors" title="Eliminar">
+                                            <i class="fa-solid fa-trash text-xs"></i>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    `;
-                }).join('');
+                        `;
+                    }).join('');
+                }
             }
         }
 
-        // Global helper for opening modal in edit mode
         window.openEditModal = function(id) {
             const bookmark = bookmarks.find(b => b.id === id);
             if (bookmark) openModal(bookmark);
         };
 
-        // Export Bookmarks as JSON file
+        // Export JSON
         function exportBookmarksJSON() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(bookmarks, null, 2));
+            const exportData = {
+                bookmarks: bookmarks,
+                categories: categoriesList
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
             downloadAnchor.setAttribute("download", `bookmarks_backup_${new Date().toISOString().slice(0,10)}.json`);
@@ -636,7 +821,7 @@
             showToast('Copia de seguridad descargada');
         }
 
-        // Import Bookmarks from JSON file
+        // Import JSON
         function importBookmarksJSON(event) {
             const fileReader = new FileReader();
             fileReader.onload = function(e) {
@@ -644,12 +829,19 @@
                     const importedData = JSON.parse(e.target.result);
                     if (Array.isArray(importedData)) {
                         bookmarks = importedData;
-                        saveBookmarks();
-                        render();
-                        showToast('Marcadores importados con éxito');
+                    } else if (importedData.bookmarks && Array.isArray(importedData.bookmarks)) {
+                        bookmarks = importedData.bookmarks;
+                        if (importedData.categories && Array.isArray(importedData.categories)) {
+                            categoriesList = importedData.categories;
+                            saveCategories();
+                        }
                     } else {
-                        alert('El archivo JSON no tiene un formato válido de lista de marcadores.');
+                        alert('El archivo JSON no tiene un formato válido.');
+                        return;
                     }
+                    saveBookmarks();
+                    render();
+                    showToast('Datos importados con éxito');
                 } catch (err) {
                     alert('Error al leer el archivo JSON.');
                 }
@@ -659,18 +851,21 @@
             }
         }
 
-        // Reset to Default Bookmarks
+        // Reset Default
         function resetToDefault() {
-            if (confirm('¿Deseas restablecer los marcadores por defecto? Se perderán los marcadores no guardados.')) {
+            if (confirm('¿Deseas restablecer los marcadores y categorías por defecto?')) {
                 bookmarks = [...DEFAULT_BOOKMARKS];
+                categoriesList = [...DEFAULT_CATEGORIES];
                 saveBookmarks();
+                saveCategories();
                 render();
-                showToast('Marcadores restablecidos');
+                showToast('Restablecido por defecto');
             }
         }
 
-        // Notification Toast
+        // Toast
         function showToast(msg) {
+            if (!toast || !toastMessage) return;
             toastMessage.textContent = msg;
             toast.classList.remove('translate-y-20', 'opacity-0');
             toast.classList.add('translate-y-0', 'opacity-100');
