@@ -84,8 +84,8 @@ const stations = [
     url: "https://live.truckers.fm/"
   },
   {
-    name: "La Toxica",
-    url: "panel.sw-music.com:7403/stream"
+    name: "Radio Tumbada",
+    url: "https://18193.live.streamtheworld.com/ACIR46_S01AAC.aac"
   },
   {
     name: "The Buzz",
