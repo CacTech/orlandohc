@@ -12,12 +12,12 @@ const stations = [
     url: "https://streamingcwsradio30.com:7112/;"
   },
   {
-    name: "La Rancherita del Aire",
-    url: "https://enlinea-r1.rancherita.com.mx/listen/rancherita_del_aire/radio.mp3"
+    name: "🎄 Christmas FM 🎄",
+    url: "https://christmasfm.cdnstream1.com/2550_128.mp3?playerid=esPlayer&cb=109611.mp3"
   },
   {
     name: "AW 101.3 Mty",
-    url: "https://mdstrm.com/audio/67378ab60639b6fb47c91763/icecast.audio?property=mmradio"
+    url: "https://29308.live.streamtheworld.com/XHAW_FM_MTY_SC"
   },
   {
     name: "EXA Mty",
@@ -44,8 +44,8 @@ const stations = [
     url: "https://25633.live.streamtheworld.com/RADIO538.mp3"
   },
   {
-    name: "Urbana Play ARG",
-    url: "https://cdn.instream.audio/:9660/stream"
+    name: "Radio Dunes",
+    url: "https://free.rcast.net/62863"
   },
   {
     name: "Radio Casteddu Italia",
