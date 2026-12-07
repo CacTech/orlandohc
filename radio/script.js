@@ -68,8 +68,8 @@ const stations = [
     url: "https://streamssl.chilltrax.com/"
   },
   {
-    name: "Harrys Radio",
-    url: "http://stream.streamaudio.de:8000/harrys-radio-station"
+    name: "8Radio",
+    url: "https://edge4.audioxi.com/8RADIO"
   },
   {
     name: "Hot Hitz",
@@ -84,8 +84,8 @@ const stations = [
     url: "https://live.truckers.fm/"
   },
   {
-    name: "Top 40",
-    url: "https://free.rcast.net/250199"
+    name: "La Toxica",
+    url: "panel.sw-music.com:7403/stream"
   },
   {
     name: "The Buzz",
