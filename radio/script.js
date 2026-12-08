@@ -112,7 +112,7 @@ const stations = [
     url: "https://s5.voscast.com:7517/stream"
   },
   {
-    name: "Hit The Beatz",
+    name: "Hit The Beatz 🔥",
     url: "https://das-edge108-live365-dal05.cdnstream.com/a09460"
   },
     {
