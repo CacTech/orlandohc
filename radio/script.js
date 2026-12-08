@@ -108,7 +108,7 @@ const stations = [
     url: "https://radioenhd.com/8212/;"
   },
   {
-    name: "El Metro Salsero NY",
+    name: "El Metro Salsero NY 🔥",
     url: "https://s5.voscast.com:7517/stream"
   },
   {
