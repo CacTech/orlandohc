@@ -48,8 +48,8 @@ const stations = [
     url: "https://dilemaradiolive.radioca.st/stream?"
   },
   {
-    name: "Radio Casteddu Italia",
-    url: "https://free.rcast.net/66356"
+    name: "The Penthouse",
+    url: "https://ssl.nexuscast.com:9046/;"
   },
   {
     name: "Rinse FM",
