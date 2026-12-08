@@ -44,8 +44,8 @@ const stations = [
     url: "https://25633.live.streamtheworld.com/RADIO538.mp3"
   },
   {
-    name: "Radio Dunes",
-    url: "https://free.rcast.net/62863"
+    name: "Hip Hop NY",
+    url: "https://dilemaradiolive.radioca.st/stream?"
   },
   {
     name: "Radio Casteddu Italia",
