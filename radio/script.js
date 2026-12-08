@@ -96,8 +96,8 @@ const stations = [
     url: "https://18863.live.streamtheworld.com/XEAJAMAAC.aac"
   },
   {
-    name: "The Ranch",
-    url: "https://free.rcast.net/208881"
+    name: "Code Radio",
+    url: "https://coderadio-admin-v2.freecodecamp.org/listen/coderadio/radio.mp3"
   },
   {
     name: "1920's",
