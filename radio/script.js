@@ -112,8 +112,8 @@ const stations = [
     url: "https://s5.voscast.com:7517/stream"
   },
   {
-    name: "MVS Noticias",
-    url: "https://playerservices.streamtheworld.com/api/livestream-redirect/XHMVSFMAAC.aac"
+    name: "Hit The Beatz",
+    url: "https://das-edge108-live365-dal05.cdnstream.com/a09460"
   },
     {
     name: "Gallito XHSJ SLW",
