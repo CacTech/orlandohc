@@ -188,6 +188,22 @@ function prevStation() {
   changeStation();
 }
 
+function randomStation() {
+
+  if (stations.length < 2) return;
+
+  let newIndex;
+
+  // Elegir una estación distinta a la actual
+  do {
+    newIndex = Math.floor(Math.random() * stations.length);
+  } while (newIndex === currentIndex);
+
+  currentIndex = newIndex;
+
+  changeStation();
+}
+
 window.onload = function() {
 
   const saved = localStorage.getItem("lastStation");
