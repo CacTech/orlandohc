@@ -32,11 +32,11 @@ const stations = [
     url: "https://hemnos.cdnstream.com/1113_96"
   },
   {
-    name: ".113 FM Latin Hits",
+    name: ".113 FM Latin Hits 🔥",
     url: "https://free.rcast.net/1008847"
   },
   {
-    name: "Noize Nación",
+    name: "Noize Nación 🔥",
     url: "https://a11.asurahosting.com:8940/radio.mp3"
   },
   {
@@ -44,7 +44,7 @@ const stations = [
     url: "https://25633.live.streamtheworld.com/RADIO538.mp3"
   },
   {
-    name: "Hip Hop NY",
+    name: "Hip Hop NY 🔥",
     url: "https://dilemaradiolive.radioca.st/stream?"
   },
   {
@@ -100,8 +100,8 @@ const stations = [
     url: "https://coderadio-admin-v2.freecodecamp.org/listen/coderadio/radio.mp3"
   },
   {
-    name: "1920's",
-    url: "https://2.mystreaming.net/uber/boomerang1920s/icecast.audio"
+    name: "Hot 108 JAMZ 🔥",
+    url: "https://live.powerhitz.com/hot108"
   },
   {
     name: "Radio Centro Apizaco",
