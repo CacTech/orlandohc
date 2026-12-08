@@ -20,12 +20,12 @@ const stations = [
     url: "https://29308.live.streamtheworld.com/XHAW_FM_MTY_SC"
   },
   {
-    name: "EXA Mty",
-    url: "https://18213.live.streamtheworld.com/XHRSMTYFM_SC"
+    name: "The Buzz",
+    url: "https://listen.181fm.com/181-buzz_128k.mp3"
   },
   {
-    name: "Radio Centro Apizaco",
-    url: "https://radioenhd.com/8212/;"
+    name: "Smooth Jazz NY",
+    url: "https://das-edge09-live365-dal03.cdnstream.com/a49349"
   },
   {
     name: "Hot Tejano Austin",
@@ -87,9 +87,9 @@ const stations = [
     name: "Radio Tumbada",
     url: "https://18193.live.streamtheworld.com/ACIR46_S01AAC.aac"
   },
-  {
-    name: "The Buzz",
-    url: "https://listen.181fm.com/181-buzz_128k.mp3"
+ {
+    name: "EXA Mty",
+    url: "https://18213.live.streamtheworld.com/XHRSMTYFM_SC"
   },
   {
     name: "Rock 2k Virgin",
@@ -108,8 +108,8 @@ const stations = [
     url: "https://2.mystreaming.net/uber/boomerang1920s/icecast.audio"
   },
   {
-    name: "Smooth Jazz NY",
-    url: "https://das-edge09-live365-dal03.cdnstream.com/a49349"
+    name: "Radio Centro Apizaco",
+    url: "https://radioenhd.com/8212/;"
   },
   {
     name: "IMAGEN CDMX",
