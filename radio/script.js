@@ -83,10 +83,6 @@ const stations = [
     name: "Truckers",
     url: "https://live.truckers.fm/"
   },
-  {
-    name: "Radio Tumbada",
-    url: "https://18193.live.streamtheworld.com/ACIR46_S01AAC.aac"
-  },
  {
     name: "EXA Mty",
     url: "https://18213.live.streamtheworld.com/XHRSMTYFM_SC"
